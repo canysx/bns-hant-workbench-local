@@ -1,0 +1,324 @@
+[
+  {
+    "korean": "아카데미아",
+    "chinese": "阿卡德米亞",
+    "category": "專名",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "달콤한 사탕 하나 물고, 오늘은 숲길로 소풍 가는 날!",
+    "chinese": "嘴裡含著一顆甜甜的糖，今天是去林間小路野餐的日子！",
+    "category": "台詞",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "빨간 두건을 꼭 눌러쓰면, 늑대도 못 알아볼걸?",
+    "chinese": "把紅色頭巾壓得低低的，狼也認不出你來吧？",
+    "category": "台詞",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "맞춤 사자탈",
+    "chinese": "定製獅子面具",
+    "category": "服裝",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "맞춤 사자연희",
+    "chinese": "定製舞獅表演",
+    "category": "服裝",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "사자탈",
+    "chinese": "獅子面具",
+    "category": "服裝",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "사자연희",
+    "chinese": "舞獅表演",
+    "category": "服裝",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "맞춤 이클립스",
+    "chinese": "定製日蝕",
+    "category": "服裝",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "맞춤 스콜라 베레",
+    "chinese": "定製學者貝雷帽",
+    "category": "服裝",
+    "note": "스콜라 = Scholar",
+    "status": "project"
+  },
+  {
+    "korean": "맞춤 아카데미아",
+    "chinese": "定製阿卡德米亞",
+    "category": "服裝",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "이클립스",
+    "chinese": "日蝕",
+    "category": "服裝",
+    "note": "Eclipse",
+    "status": "project"
+  },
+  {
+    "korean": "스콜라 베레",
+    "chinese": "學者貝雷帽",
+    "category": "服裝",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "맞춤 체리후드",
+    "chinese": "定製櫻桃兜帽",
+    "category": "服裝",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "맞춤 체리팝",
+    "chinese": "定製櫻桃波普",
+    "category": "服裝",
+    "note": "팝 = Pop，暫按波普風譯",
+    "status": "tentative"
+  },
+  {
+    "korean": "체리후드",
+    "chinese": "櫻桃兜帽",
+    "category": "服裝",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "체리팝",
+    "chinese": "櫻桃波普",
+    "category": "服裝",
+    "note": "팝 = Pop，暫按波普風譯",
+    "status": "tentative"
+  },
+  {
+    "korean": "소울 위캔두",
+    "chinese": "靈魂，我們能行",
+    "category": "標語",
+    "note": "We Can Do 直譯",
+    "status": "tentative"
+  },
+  {
+    "korean": "배움의 전당에 들어선 자에게 어울리는 단 하나의 차림.",
+    "chinese": "只屬於踏入求學殿堂之人的唯一裝束。",
+    "category": "描述",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "생각이 깊은 이는 모자 하나도 허투루 쓰지 않는다.",
+    "chinese": "心思深沉之人，就連一頂帽子也不會隨便戴。",
+    "category": "描述",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "지혜는 해와 달 사이에 있다.",
+    "chinese": "智慧在日月之間。",
+    "category": "描述",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "붉은 사자의 춤사위에 온 세상의 복이 깃든다.",
+    "chinese": "紅獅的舞姿中，蘊藏著世間所有的福氣。",
+    "category": "描述",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "붉은 갈기를 휘날리며, 복을 세상에 흩뿌린다.",
+    "chinese": "揮舞著紅色的鬃毛，將福氣灑向世間。",
+    "category": "描述",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영무기 상자",
+    "chinese": "阿卡德米亞幻影武器箱",
+    "category": "箱子",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 의상 상자",
+    "chinese": "阿卡德米亞服裝箱",
+    "category": "箱子",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "봉인된 아카데미아 환영무기 상자",
+    "chinese": "封印的阿卡德米亞幻影武器箱",
+    "category": "箱子",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "봉인된 아카데미아 의상 상자",
+    "chinese": "封印的阿卡德米亞服裝箱",
+    "category": "箱子",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "보상",
+    "chinese": "獎勵",
+    "category": "通用",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "직업 전용",
+    "chinese": "職業專用",
+    "category": "通用",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영무기",
+    "chinese": "阿卡德米亞幻影武器",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "무기 획득 가능",
+    "chinese": "可獲得武器",
+    "category": "通用",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "물품 획득 가능",
+    "chinese": "可獲得物品",
+    "category": "通用",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영검",
+    "chinese": "阿卡德米亞幻影劍",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영권갑",
+    "chinese": "阿卡德米亞幻影拳甲",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영지팡이",
+    "chinese": "阿卡德米亞幻影法杖",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영기공패",
+    "chinese": "阿卡德米亞幻影彩綾",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영도끼",
+    "chinese": "阿卡德米亞幻影斧",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영소태도",
+    "chinese": "阿卡德米亞幻影小太刀",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영린검",
+    "chinese": "阿卡德米亞幻影靈劍",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영주술도",
+    "chinese": "阿卡德米亞幻影咒術刀",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영기권갑",
+    "chinese": "阿卡德米亞幻影氣拳甲",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영권총",
+    "chinese": "阿卡德米亞幻影手槍",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영대검",
+    "chinese": "阿卡德米亞幻影大劍",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영활",
+    "chinese": "阿卡德米亞幻影弓",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영보주",
+    "chinese": "阿卡德米亞幻影寶珠",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영쌍검",
+    "chinese": "阿卡德米亞幻影雙劍",
+    "category": "幻影武器",
+    "note": "",
+    "status": "project"
+  },
+  {
+    "korean": "아카데미아 환영현",
+    "chinese": "阿卡德米亞幻影弦",
+    "category": "幻影武器",
+    "note": "현 = 弦，按字面譯",
+    "status": "tentative"
+  }
+]
