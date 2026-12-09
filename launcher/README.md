@@ -11,7 +11,7 @@ Windows exe 启动器，源码为 C#（.NET 8 控制台程序），只有一个 
 
 - **用户要的是“exe 打开浏览器”**，不是内嵌一个 Chromium。Electron 会把浏览器嵌进去、体积上百 MB，违背需求。
 - **Go 要重写 `/api/ai` 与翻译规范**（提示词、术语、校验）才能去掉 Node 依赖，会造成两套规范互相漂移；C# 启动器直接复用现有 Node 服务，规范只有一份。
-- **Python / PowerShell 不是 exe**，原仓库的 `START-Windows.cmd` 已是这个形态，且只能起静态页、没有 AI 接口。
+- **Python / PowerShell 不是 exe**，仓库里已有的 `START-Windows.cmd` 已是这个形态，且只能起静态页、没有 AI 接口。
 - .NET 8 自包含单文件发布后，用户 Windows 上**不需要另装 .NET 运行时**；Node 则由 Release 压缩包自带 `node.exe`（见下），用户也不需要另装 Node。
 
 ## Node 从哪来

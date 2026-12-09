@@ -1,6 +1,4 @@
 import {PAGE_SIZE,translateAllPending,prepareBatchRows} from './translation-workflow.js?v=24';
-import {GitHubPublisher} from './github-upload.js?v=17';
-import {REPOSITORY} from './publication.js?v=16';
 import {gameStyles,wrapGameStyle} from './formatting.js?v=15';
 import {batchesFor,translateBatch,setApiKey,clearApiKey,hasApiKey,getApiKeyLast4,isValidApiKey,checkApiStatus,getApiModel} from './ai-client.js?v=19';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=n=>Number(n||0).toLocaleString('en-US');
@@ -12,7 +10,7 @@ function rpc(action,args={},transfer=[]){return new Promise((resolve,reject)=>{c
 function date(s){return new Date(s).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Shanghai'});}
 function switchPage(view){for(const id of ['home','workbench','guide'])$(id).hidden=id!==view;$('breadcrumb').textContent=view==='guide'?'使用说明':view==='workbench'?'翻译工作区':'汉化工作台';$('nav-home').classList.toggle('active',view!=='guide');$('nav-guide').classList.toggle('active',view==='guide');window.scrollTo({top:0});}
 async function renderTasks(){const tasks=await rpc('list');$('task-count').textContent=tasks.length;$('task-list').innerHTML=tasks.length?tasks.map(t=>`<article class="task-card"><div class="task-mark">译</div><div class="task-info"><button class="task-title" data-open="${esc(t.id)}">${esc(t.name)}</button><p>${esc(t.oldName)} → ${esc(t.newName)} · ${date(t.date)}</p><div class="task-pills"><span class="pill">沿用中文 ${fmt(t.stats.reused)}</span><span class="pill amber">新增 ${fmt(t.stats.added)}</span><span class="pill gray">待处理 ${fmt(t.pending)}</span></div></div><div class="task-meta"><small>${esc(t.lang)} · ${fmt(t.done)} 条已完成</small><div class="task-actions"><button class="icon-button" title="删除任务" data-delete="${esc(t.id)}">×</button><button class="button subtle small" data-open="${esc(t.id)}">继续翻译 →</button></div></div></article>`).join(''):`<p class="home-summary">还没有任务。选择供体与官方韩文底板，开始第一次比对。</p>`;}
-function drawTask(t){task=t;resetGitHubTask();$('detail-title').textContent=t.name;$('detail-subtitle').textContent=`${t.oldName} → ${t.newName} · ${date(t.date)} · ${t.lang}`;const s=t.stats;const cells=[['新版文本总数',s.total,'新版现有主表条目',''],['沿用旧中文',s.reused,s.tableRemap?.length?'按 alias 匹配，已兼容表编号变化':'按新版 alias 匹配','featured'],['新增编号',s.added,'旧字典中没有的编号','amber'],['保留新版原文',s.total-s.reused,'含纯数字与待译文本',''],['旧版独有编号',s.deleted,'已忽略，不加入新版','']];$('stats').innerHTML=cells.map(([label,value,note,cl])=>`<div class="stat-card ${cl}"><span>${label}</span><b>${fmt(value)}</b><small>${note}</small></div>`).join('');$('signature-note').hidden=!t.signed;drawProgress();}
+function drawTask(t){task=t;resetExportState();$('detail-title').textContent=t.name;$('detail-subtitle').textContent=`${t.oldName} → ${t.newName} · ${date(t.date)} · ${t.lang}`;const s=t.stats;const cells=[['新版文本总数',s.total,'新版现有主表条目',''],['沿用旧中文',s.reused,s.tableRemap?.length?'按 alias 匹配，已兼容表编号变化':'按新版 alias 匹配','featured'],['新增编号',s.added,'旧字典中没有的编号','amber'],['保留新版原文',s.total-s.reused,'含纯数字与待译文本',''],['旧版独有编号',s.deleted,'已忽略，不加入新版','']];$('stats').innerHTML=cells.map(([label,value,note,cl])=>`<div class="stat-card ${cl}"><span>${label}</span><b>${fmt(value)}</b><small>${note}</small></div>`).join('');$('signature-note').hidden=!t.signed;drawProgress();}
 function drawProgress(){const done=task.done||0,total=task.pending||0;$('progress-percent').textContent=(total?Math.round(done/total*100):100)+'%';$('progress-numbers').textContent=`${fmt(done)} / ${fmt(total)} 条已完成`;}
 function query(){return{kind,search:$('search').value.trim(),status:$('status-filter').value,category:$('category-filter').value};}
 function chineseEntry(row) {
@@ -109,7 +107,7 @@ $('download-close').onclick = () => $('download-modal').close();
 $('show-download').onclick = () => $('download-modal').showModal();
 $('save-as').onclick=async()=>{if(!preparedDownload)return;try{const file=await window.showSaveFilePicker({suggestedName:preparedDownload.name});const stream=await file.createWritable();await stream.write(preparedDownload.blob);await stream.close();$('download-status').textContent='已保存到你选择的位置。';toast('文件已保存');}catch(e){if(e.name==='AbortError'){$('download-status').textContent='已取消保存，文件仍在此处，可以再次下载。';return;}$('download-status').textContent='当前窗口不支持选择位置，请使用“点击下载”，或右键该链接选择“链接另存为”。';}};
 async function exportAction(action,title,args={}){if(!await flushEdits())return;loading(true,title);try{await download(await rpc(action,args));toast('文件已生成，请在弹窗中点击下载');}catch(e){toast(e.message,true);}finally{loading(false);}}
-$('export-dat').onclick=exportAndPublish;$('export-csv').onclick=()=>exportAction('csv','正在导出待译清单',{query:query()});$('backup').onclick=()=>exportAction('backup','正在备份任务');$('restore').onclick=()=>$('restore-file').click();$('restore-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;loading(true,'正在恢复汉化任务');try{const b=await f.arrayBuffer();drawTask(await rpc('restore',{bytes:b},[b]));page=0;kind='';resetFilters();switchPage('workbench');await renderPage();toast('任务已恢复');}catch(e){toast(e.message,true);}finally{loading(false);e.target.value='';}};
+$('export-dat').onclick=exportLocal;$('export-csv').onclick=()=>exportAction('csv','正在导出待译清单',{query:query()});$('backup').onclick=()=>exportAction('backup','正在备份任务');$('restore').onclick=()=>$('restore-file').click();$('restore-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;loading(true,'正在恢复汉化任务');try{const b=await f.arrayBuffer();drawTask(await rpc('restore',{bytes:b},[b]));page=0;kind='';resetFilters();switchPage('workbench');await renderPage();toast('任务已恢复');}catch(e){toast(e.message,true);}finally{loading(false);e.target.value='';}};
 let batchDocument=null,batchStop=false;
 function batchMessage(message,error=false){$('batch-file-status').textContent=message;$('batch-file-status').classList.toggle('error',error);}
 function batchControls(running){for(const id of ['close-batch','batch-deepseek','batch-file','batch-result','import-batch'])$(id).disabled=running;$('batch-stop').hidden=!running;$('batch-stop').disabled=false;$('batch-stop').textContent='停止生成';}
@@ -240,22 +238,11 @@ function applyFormat(button){
  }catch(error){toast(error.message,true);}
 }
 
-let githubPublisher=null,publicationFile=null,publishing=false;
-try{$('github-auto').checked=localStorage.getItem('bns-github-auto')!=='off';}catch{}
-$('github-auto').onchange=()=>{try{localStorage.setItem('bns-github-auto',$('github-auto').checked?'on':'off');}catch{}};
-$('github-settings').onclick=()=>{$('github-setup-status').textContent='';$('github-modal').showModal();};
-$('github-close').onclick=()=>{$('github-token').value='';$('github-modal').close();};
-$('github-modal').addEventListener('close',()=>{$('github-token').value='';});
-$('github-disconnect').onclick=()=>{githubPublisher=null;$('github-connection').textContent='已断开上传授权';$('github-disconnect').hidden=true;};
-$('github-connect').onclick=async()=>{
- const button=$('github-connect');button.disabled=true;
- try{
-  const publisher=new GitHubPublisher($('github-token').value.trim());$('github-token').value='';
-  $('github-setup-status').textContent='正在验证目标仓库…';await publisher.connect();
-  githubPublisher=publisher;$('github-connection').textContent='上传授权已就绪（当前页面）';$('github-disconnect').hidden=false;
-  $('github-modal').close();toast('已连接目标仓库，生成汉化包后可自动上传');
- }catch(error){$('github-setup-status').textContent=error.message;}finally{button.disabled=false;$('github-token').value='';}
-};
+let changelogFile=null;
+function resetExportState(){
+ changelogFile=null;$('version-note').value='';$('download-changelog').hidden=true;
+ $('export-status').textContent='生成后可本地下载汉化包与修改说明。';
+}
 function openDeepSeekModal(){$('deepseek-setup-status').textContent='';$('deepseek-key').value='';$('deepseek-model').value=getApiModel();$('deepseek-modal').showModal();}
 $('deepseek-settings').onclick=openDeepSeekModal;
 $('batch-deepseek-settings').onclick=()=>{$('batch-modal').close();openDeepSeekModal();};
@@ -271,45 +258,14 @@ $('deepseek-save').onclick=async()=>{
  else {$('deepseek-setup-status').textContent='服务端未确认密钥已配置，请确认本地服务正在运行后重试。';clearApiKey();}
 };
 $('deepseek-clear').onclick=()=>{clearApiKey();$('deepseek-key').value='';$('deepseek-setup-status').textContent='已清除密钥。';refreshAIStatus();};
-function resetGitHubTask(){
- publicationFile=null;$('github-note').value='';$('github-retry').hidden=true;$('github-report').hidden=true;
- $('github-version').hidden=!task?.githubPublication;
- if(task?.githubPublication){showGitHubVersion(task.githubPublication);$('github-result').textContent='上次成功上传：'+task.githubPublication.version;}
- else $('github-result').textContent='生成后将保留本地下载，并尝试上传到仓库。';
-}
-function showGitHubVersion(receipt){
- if(!/^[a-f0-9]{40}$/.test(receipt.commit)||!/^versions\/[\wTZ.-]+$/.test(receipt.directory))return;
- const link=$('github-version');link.href=`https://github.com/${REPOSITORY}/tree/${receipt.commit}/${receipt.directory}`;link.hidden=false;
-}
-async function exportAndPublish(){
- if(publishing||busy||!await flushEdits())return;
- const automatic=$('github-auto').checked;loading(true,'正在生成汉化包');
+async function exportLocal(){
+ if(busy||!await flushEdits())return;
+ loading(true,'正在生成汉化包');
  try{
-  const file=await rpc('export',{publication:true,note:$('github-note').value});publicationFile=file;
-  $('github-retry').hidden=false;$('github-report').hidden=false;$('github-version').hidden=true;
-  if(automatic){
-   if(githubPublisher)await publishPrepared();
-   else{$('github-result').textContent='汉化包已生成，但尚未上传：请设置上传授权后点击“重试上传”。';toast('文件已生成，GitHub 尚未授权',true);}
-  }else $('github-result').textContent='汉化包已生成，自动上传已关闭。可点击“上传当前版本”。';
-  $('github-retry').textContent=automatic?'重试上传':'上传当前版本';
+  const file=await rpc('export',{note:$('version-note').value});changelogFile=file;
+  $('download-changelog').hidden=false;
+  $('export-status').textContent='汉化包已生成，可本地下载汉化包与修改说明。';
   download(file);
  }catch(error){toast(error.message,true);}finally{loading(false);}
 }
-async function publishPrepared(){
- if(publishing||!publicationFile)return;
- if(!githubPublisher){$('github-modal').showModal();return;}
- const file=publicationFile;publishing=true;$('github-retry').disabled=true;
- try{
-  $('github-result').textContent='正在上传…';
-  const receipt=await githubPublisher.publish(new Uint8Array(file.bytes),new Uint8Array(file.koreanBytes),file.publication,message=>{
-   $('github-result').textContent=message;$('loading-message').textContent=message;
-  });
-  const metadata=await rpc('markPublished',{taskId:file.publication.manifest.taskId,receipt,snapshot:file.publication.snapshot});
-  if(task.id===metadata.id)task=metadata;
-  showGitHubVersion(receipt);$('github-result').textContent=receipt.reused?'相同内容已上传，已复用版本 '+receipt.version:'上传成功：'+receipt.version+' · 修改 '+file.publication.manifest.changeCount+' 条';
-  $('github-retry').hidden=true;toast('GitHub 版本与修改说明已确认上传');
- }catch(error){$('github-result').textContent='上传未完成：'+error.message;$('github-retry').hidden=false;toast('GitHub 上传未完成，本地汉化包仍可下载',true);}
- finally{publishing=false;$('github-retry').disabled=false;}
-}
-$('github-retry').onclick=async()=>{if(busy||publishing)return;loading(true,'正在上传并核对 GitHub 版本');try{await publishPrepared();}finally{loading(false);}};
-$('github-report').onclick=()=>{if(!publicationFile)return;const p=publicationFile.publication;const blob=new Blob([p.markdown],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=p.manifest.version+'-修改说明.md';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);};
+$('download-changelog').onclick=()=>{if(!changelogFile?.changelog)return;const c=changelogFile.changelog;const blob=new Blob([c.markdown],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=c.version+'-修改说明.md';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);};
