@@ -66,4 +66,4 @@ sh launcher-mac/build-app.sh            # 输出到 build-macos/BNS Workbench Lo
 sh launcher-mac/build-app.sh /tmp/test  # 指定输出目录
 ```
 
-生成后核对：`Contents/Info.plist` 可用 `plutil --lint` 校验，`Contents/MacOS/BNS Workbench Local` 与 `Contents/Resources/BNS-Workbench-Local.command` 均有可执行权限。
+生成后核对：`Contents/Info.plist` 可用 `plutil -lint` 校验，`Contents/MacOS/BNS Workbench Local` 与 `Contents/Resources/BNS-Workbench-Local.command` 均有可执行权限。
