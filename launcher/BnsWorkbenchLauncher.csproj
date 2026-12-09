@@ -7,9 +7,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- 单文件自包含发布：用户 Windows 上不需要另装 .NET 运行时。
-         由 .github/workflows/build-windows.yml 用
-         dotnet publish -c Release -r win-x64 --self-contained true
-         构建，运行时仍由本程序自己查找 / 报错。 -->
+         由 .github/workflows/build-windows.yml 构建，运行时仍由本程序自己查找 / 报错。 -->
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
