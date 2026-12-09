@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+workbench/dist/
+launcher/bin/
+launcher/obj/
+*.zip
+node_modules/

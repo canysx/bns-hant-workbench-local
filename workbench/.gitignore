@@ -1,0 +1,4 @@
+.env*
+!.env.example
+.sites-runtime/
+.preview-output/

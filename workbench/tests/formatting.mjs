@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {wrapGameStyle,validateFormattedText} from '../public/formatting.js';
+const font='00008130.UI.Label_Green03_14';
+const formatted=wrapGameStyle('角色選擇',0,2,font);
+assert.equal(formatted.text,`<font name="${font}">角色</font>選擇`);
+validateFormattedText('角色選擇',formatted.text);
+validateFormattedText('<arg p="1"/>%s',`<font name="${font}"><arg p="1"/>%s</font>`);
+for(const value of ['<font name="bad">文字</font>',`<font name="${font}">文字`,'<font color="red">文字</font>','<script>文字</script>'])assert.throws(()=>validateFormattedText('文字',value));
+assert.throws(()=>validateFormattedText('<arg p="1"/>%s','文字'));
+assert.throws(()=>wrapGameStyle('文字',0,0,font));
+assert.throws(()=>wrapGameStyle('<arg/>文字',1,4,font));
+console.log('PASS: game styles, nesting validation and placeholder protection');
