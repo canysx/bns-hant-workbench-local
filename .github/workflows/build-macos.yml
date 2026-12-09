@@ -41,7 +41,7 @@ jobs:
           bash -n launcher-mac/BNS-Workbench-Local.command
           bash -n launcher-mac/build-app.sh
           sh launcher-mac/build-app.sh build-macos-check
-          plutil --lint "build-macos-check/BNS Workbench Local.app/Contents/Info.plist"
+          plutil -lint "build-macos-check/BNS Workbench Local.app/Contents/Info.plist"
           test -x "build-macos-check/BNS Workbench Local.app/Contents/MacOS/BNS Workbench Local" || (echo 'App wrapper is not executable.' && exit 1)
           test -x "build-macos-check/BNS Workbench Local.app/Contents/Resources/BNS-Workbench-Local.command" || (echo 'Bundled launcher script is not executable.' && exit 1)
 
